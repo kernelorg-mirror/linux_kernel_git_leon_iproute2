@@ -1,6 +1,6 @@
 include ../Config
 
-RDMA_OBJ = rdma.o utils.o dev.o link.o ipoib.o memory.o
+RDMA_OBJ = rdma.o utils.o dev.o link.o ipoib.o memory.o stats.o protocols.o providers.o monitor.o
 TARGETS=rdma
 
 all:	$(TARGETS) $(LIBS)
