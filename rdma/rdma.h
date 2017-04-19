@@ -60,6 +60,11 @@ struct rdma_obj {
 };
 
 /*
+ * Command interfaces
+ */
+int obj_dev(struct rdma *rd);
+
+/*
  * Parser interface
  */
 bool rd_no_arg(struct rdma *rd);

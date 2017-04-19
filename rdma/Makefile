@@ -1,6 +1,6 @@
 include ../Config
 
-RDMA_OBJ = rdma.o utils.o
+RDMA_OBJ = rdma.o utils.o dev.o
 TARGETS=rdma
 
 all:	$(TARGETS) $(LIBS)
