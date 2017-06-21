@@ -15,9 +15,46 @@
 #include <string.h>
 #include <errno.h>
 #include <getopt.h>
+#include <inttypes.h>
 #include <libmnl/libmnl.h>
 #include <rdma/rdma_netlink.h>
 #include "list.h"
+
+/* THIS IS TEMP defines, need to remove once kernel is accepted */
+enum {
+	RDMA_NLDEV_ATTR_DEV_INDEX = 1,
+	RDMA_NLDEV_ATTR_DEV_NAME,
+	RDMA_NLDEV_ATTR_PORT_INDEX,
+	RDMA_NLDEV_ATTR_CAP_FLAGS,
+	RDMA_NLDEV_ATTR_FW_VERSION,
+
+	RDMA_NLDEV_ATTR_NODE_GUID,
+	RDMA_NLDEV_ATTR_SYS_IMAGE_GUID,
+	RDMA_NLDEV_ATTR_SUBNET_PREFIX,
+	RDMA_NLDEV_ATTR_LID,
+	RDMA_NLDEV_ATTR_SM_LID,
+	RDMA_NLDEV_ATTR_LMC,
+	RDMA_NLDEV_ATTR_PORT_STATE,
+	RDMA_NLDEV_ATTR_PORT_PHYS_STATE,
+	RDMA_NLDEV_ATTR_DEV_NODE_TYPE,
+	RDMA_NLDEV_ATTR_MAX
+};
+#define RDMA_NL_NLDEV RDMA_NL_I40IW
+enum {
+         RDMA_NLDEV_CMD_UNSPEC,
+
+         RDMA_NLDEV_CMD_GET, /* can dump */
+         RDMA_NLDEV_CMD_SET,
+         RDMA_NLDEV_CMD_NEW,
+         RDMA_NLDEV_CMD_DEL,
+
+         RDMA_NLDEV_CMD_PORT_GET, /* can dump */
+         RDMA_NLDEV_CMD_PORT_SET,
+         RDMA_NLDEV_CMD_PORT_NEW,
+         RDMA_NLDEV_CMD_PORT_DEL,
+
+         RDMA_NLDEV_NUM_OPS
+};
 
 #define pr_err(args...) fprintf(stderr, ##args)
 #define pr_out(args...) fprintf(stdout, ##args)

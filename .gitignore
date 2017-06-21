@@ -1,3 +1,4 @@
+*.swp
 static-syms.h
 config.*
 Config
